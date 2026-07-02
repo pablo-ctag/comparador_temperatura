@@ -1,0 +1,8 @@
+requests
+typer
+python-dotenv
+tenacity
+pytest
+streamlit
+pandas
+altair
