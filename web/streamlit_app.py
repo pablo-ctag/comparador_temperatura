@@ -32,37 +32,39 @@ CITY_OPTIONS = [
 if "city_options" not in st.session_state:
     st.session_state.city_options = list(CITY_OPTIONS)
 
-with st.sidebar:
-    st.header("Opciones")
-    st.caption("Elige ciudades de la lista o añádelas nuevas")
-    selected_cities = st.multiselect(
-        "Ciudades",
-        options=st.session_state.city_options,
-        default=[],
-        key="selected_cities",
-        help=f"Puedes seleccionar entre {MIN_CITIES} y {MAX_CITIES} ciudades.",
-    )
+st.caption("Elige ciudades de la lista o añádelas nuevas")
+selected_cities = st.multiselect(
+    "Ciudades",
+    options=st.session_state.city_options,
+    default=[],
+    key="selected_cities",
+    help=f"Puedes seleccionar entre {MIN_CITIES} y {MAX_CITIES} ciudades.",
+)
 
+col1, col2 = st.columns([2, 1])
+with col1:
     new_city = st.text_input(
         "Añadir ciudad nueva",
         placeholder="Ej. Málaga",
         help="Escribe una ciudad y pulsa el botón para añadirla al listado.",
     )
-    if st.button("Añadir ciudad"):
-        city_name = new_city.strip()
-        if city_name:
-            if city_name not in st.session_state.city_options:
-                st.session_state.city_options.append(city_name)
-                st.success(f"Se añadió '{city_name}' al listado.")
-            else:
-                st.info(f"'{city_name}' ya estaba en el listado.")
-        else:
-            st.warning("Escribe el nombre de una ciudad antes de añadirla.")
-
+with col2:
     units = st.selectbox("Unidades", options=["metric", "imperial"], index=0)
-    cache_ttl = st.number_input("Cache TTL (segundos)", min_value=0, value=300)
 
-st.write("Selecciona ciudades desde la barra lateral o añádelas manualmente para comparar su clima.")
+if st.button("Añadir ciudad"):
+    city_name = new_city.strip()
+    if city_name:
+        if city_name not in st.session_state.city_options:
+            st.session_state.city_options.append(city_name)
+            st.success(f"Se añadió '{city_name}' al listado.")
+        else:
+            st.info(f"'{city_name}' ya estaba en el listado.")
+    else:
+        st.warning("Escribe el nombre de una ciudad antes de añadirla.")
+
+cache_ttl = st.number_input("Cache TTL (segundos)", min_value=0, value=300)
+
+st.write("Selecciona ciudades y añádelas manualmente para comparar su clima.")
 
 if st.button("Comparar"):
     if not MIN_CITIES <= len(selected_cities) <= MAX_CITIES:
